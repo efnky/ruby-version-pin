@@ -9,6 +9,7 @@ WORKDIR /app
 RUN groupadd -r appuser && useradd -r -g appuser -u 1001 appuser
 COPY --from=builder /app/vendor/bundle ./vendor/bundle
 COPY --from=builder /app/.bundle ./.bundle
+COPY --from=builder /app/Gemfile /app/Gemfile.lock ./
 COPY . .
 RUN bundle config set --local path 'vendor/bundle'
 EXPOSE 3000
