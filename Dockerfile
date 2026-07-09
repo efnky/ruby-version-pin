@@ -10,6 +10,7 @@ RUN groupadd -r appuser && useradd -r -g appuser -u 1001 appuser
 COPY --from=builder /app/vendor/bundle ./vendor/bundle
 COPY --from=builder /app/.bundle ./.bundle
 COPY . .
+RUN bundle config set --local path 'vendor/bundle'
 EXPOSE 3000
 USER 1001
 CMD ["bundle", "exec", "rackup", "-o", "0.0.0.0", "-p", "3000"]
