@@ -8,6 +8,7 @@ FROM ruby:3.3.5-slim
 WORKDIR /app
 RUN groupadd -r appuser && useradd -r -g appuser -u 1001 appuser
 COPY --from=builder /app/vendor/bundle ./vendor/bundle
+COPY --from=builder /app/.bundle ./.bundle
 COPY . .
 EXPOSE 3000
 USER 1001
