@@ -2,7 +2,7 @@ FROM ruby:3.3.5-slim AS builder
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*
 COPY Gemfile Gemfile.lock ./
-RUN bundle install --jobs 4
+RUN bundle config set --local path 'vendor/bundle' && bundle install --jobs 4
 
 FROM ruby:3.3.5-slim
 WORKDIR /app
