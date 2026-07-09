@@ -14,4 +14,4 @@ COPY . .
 RUN bundle config set --local path 'vendor/bundle'
 EXPOSE 3000
 USER 1001
-CMD ["bundle", "exec", "rackup", "-o", "0.0.0.0", "-p", "3000"]
+CMD ["vendor/bundle/bin/rackup", "-o", "0.0.0.0", "-p", "3000"]
